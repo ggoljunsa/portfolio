@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장민준 | 게임 개발자 포트폴리오</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f172a;--card:#1e293b;--accent:#3b82f6;--accent2:#f59e0b;--text:#e2e8f0;--sub:#94a3b8;--border:#334155;--green:#22c55e;--pink:#ec4899}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;scroll-behavior:smooth}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:#60a5fa}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(15,23,42,.9);backdrop-filter:blur(12px);z-index:100;border-bottom:1px solid var(--border)}
+nav .inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.5rem}
+nav .logo{font-weight:800;font-size:1.1rem}
+nav ul{list-style:none;display:flex;gap:1.5rem}
+nav ul a{color:var(--sub);font-size:.9rem;font-weight:500}
+nav ul a:hover{color:var(--text)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 4rem}
+.hero h1{font-size:3.5rem;font-weight:900;margin-bottom:.5rem;background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tagline{font-size:1.2rem;color:var(--sub);margin-bottom:1.5rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero .stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.hero .stat{text-align:center}
+.hero .stat .num{font-size:2rem;font-weight:800;color:var(--accent2)}
+.hero .stat .label{font-size:.8rem;color:var(--sub)}
+.links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.links a{padding:.6rem 1.2rem;border:1px solid var(--border);border-radius:8px;font-size:.9rem;transition:all .2s}
+.links a:hover{border-color:var(--accent);background:rgba(59,130,246,.1)}
+
+/* SECTIONS */
+section{max-width:1100px;margin:auto;padding:4rem 1.5rem}
+section h2{font-size:2rem;font-weight:800;margin-bottom:.3rem}
+section .section-sub{color:var(--sub);margin-bottom:2rem;font-size:.95rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.about-card{background:var(--card);border-radius:12px;padding:1.5rem;border:1px solid var(--border)}
+.about-card h3{font-size:1.1rem;margin-bottom:.8rem;color:var(--accent)}
+.about-card p,.about-card li{color:var(--sub);font-size:.9rem}
+.about-card ul{list-style:none;padding:0}
+.about-card li{padding:.3rem 0}
+.about-card li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:.6rem;vertical-align:middle}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+.tl-item::before{content:'';position:absolute;left:-2.05rem;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl-item.award::before{background:var(--accent2)}
+.tl-year{font-size:.85rem;color:var(--accent);font-weight:700}
+.tl-title{font-size:1rem;font-weight:700}
+.tl-desc{font-size:.85rem;color:var(--sub)}
+.tl-badge{display:inline-block;font-size:.7rem;padding:.15rem .5rem;border-radius:4px;font-weight:600;margin-left:.5rem}
+.badge-gold{background:rgba(245,158,11,.2);color:var(--accent2)}
+.badge-green{background:rgba(34,197,94,.2);color:var(--green)}
+
+/* PROJECT CARDS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.proj-card{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:hidden;transition:transform .2s,border-color .2s}
+.proj-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj-header{padding:1.2rem 1.2rem .6rem}
+.proj-header h3{font-size:1.05rem;margin-bottom:.2rem}
+.proj-header .proj-sub{font-size:.85rem;color:var(--sub)}
+.proj-meta{padding:0 1.2rem .8rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.tag{font-size:.7rem;padding:.2rem .5rem;border-radius:4px;background:rgba(59,130,246,.15);color:var(--accent);font-weight:500}
+.tag.engine{background:rgba(245,158,11,.15);color:var(--accent2)}
+.tag.award{background:rgba(236,72,153,.15);color:var(--pink)}
+.proj-body{padding:0 1.2rem 1.2rem;font-size:.85rem;color:var(--sub)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem}
+.skill-group{background:var(--card);border-radius:12px;padding:1.2rem;border:1px solid var(--border)}
+.skill-group h3{font-size:.95rem;margin-bottom:.8rem;color:var(--accent)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-tag{font-size:.8rem;padding:.35rem .7rem;border-radius:6px;background:rgba(59,130,246,.1);border:1px solid var(--border);color:var(--text)}
+
+/* RESEARCH */
+.research-card{background:var(--card);border-radius:12px;padding:2rem;border:1px solid var(--accent);border-left:4px solid var(--accent)}
+.research-card h3{font-size:1.2rem;margin-bottom:.3rem}
+.research-card .role{color:var(--accent);font-weight:600;font-size:.9rem;margin-bottom:.8rem}
+.research-card ul{list-style:none;padding:0}
+.research-card li{padding:.3rem 0;font-size:.9rem;color:var(--sub)}
+.research-card li::before{content:'>';color:var(--accent);margin-right:.5rem;font-weight:700}
+
+/* CONTACT */
+.contact{text-align:center;padding:4rem 1.5rem 6rem}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.contact-links a{padding:.7rem 1.5rem;border:1px solid var(--border);border-radius:8px;font-weight:600}
+
+/* FILTER TABS */
+.tabs{display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:.4rem 1rem;border-radius:6px;font-size:.85rem;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--sub);transition:all .2s}
+.tab:hover,.tab.active{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.1)}
+
+/* PROJECT LINKS */
+.proj-links{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 1.2rem 1rem}
+.proj-link{font-size:.75rem;padding:.3rem .6rem;border-radius:4px;border:1px solid var(--border);color:var(--sub);transition:all .2s;text-decoration:none}
+.proj-link:hover{border-color:var(--accent);color:var(--accent)}
+
+/* LANG SWITCHER */
+.lang{display:flex;gap:.3rem;align-items:center}
+.lang a{color:var(--sub);font-size:.8rem;padding:.2rem .5rem;border-radius:4px;border:1px solid transparent}
+.lang a.active{color:var(--accent);border-color:var(--accent)}
+.lang a:hover{color:var(--text)}
+
+/* PROJECT IMAGES */
+.proj-img{width:100%;height:180px;object-fit:cover;border-bottom:1px solid var(--border)}
+.proj-img-row{display:flex;gap:0;overflow:hidden;border-bottom:1px solid var(--border)}
+.proj-img-row img{flex:1;min-width:0;height:160px;object-fit:cover}
+.design-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:1rem 1.2rem}
+.design-gallery img{width:100%;height:120px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
+
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem}
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  nav ul{gap:.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="logo">MJ</div>
+    <div class="lang"><a href="index.html" class="active">KO</a><a href="en.html">EN</a><a href="ja.html">JA</a></div>
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#research">연구</a></li>
+      <li><a href="#awards">수상</a></li>
+      <li><a href="#games">게임</a></li>
+      <li><a href="#programming">코드</a></li>
+      <li><a href="#startup">창업·활동</a></li>
+      <li><a href="#skills">기술</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>장민준</h1>
+    <p class="tagline">게임 개발자 & 실시간 그래픽스 엔지니어<br>
+    <span style="font-size:.95rem;color:var(--sub)">DGIST 전기전자컴퓨터공학과 3학년 &mdash; "제약된 하드웨어 위의 지능형 인지"</span></p>
+    <div class="stats">
+      <div class="stat"><div class="num">10</div><div class="label">출시 게임</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">수상</div></div>
+      <div class="stat"><div class="num">4</div><div class="label">프로그래밍</div></div>
+      <div class="stat"><div class="num">8</div><div class="label">디자인</div></div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/ggoljunsa" target="_blank">GitHub</a>
+      <a href="https://ggoljunsa.notion.site/main" target="_blank">Notion</a>
+      <a href="mailto:ggoljunsa@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>소개</h2>
+  <p class="section-sub">비전 &mdash; "제약된 하드웨어 위의 인지"</p>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>학력</h3>
+      <ul>
+        <li><strong>DGIST</strong> 전기전자컴퓨터공학과 (2022.03 ~ 현재) &mdash; GPA 3.56/4.3</li>
+        <li><strong>UCLA</strong> Summer Session A6 (2023)</li>
+        <li><strong>경기북과학고등학교</strong> (2019~2022)</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>어학</h3>
+      <ul>
+        <li>한국어 (모국어)</li>
+        <li>영어 &mdash; TOEIC 890 / TOEFL iBT 90</li>
+        <li>일본어 (일상 회화) &mdash; Godot Meetup Tokyo Vol.7 발표자 (2026.04, 일본어 발표)</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>활동</h3>
+      <ul>
+        <li>게임개발 동아리 <strong>Vodka</strong> 총무 (2023)</li>
+        <li><strong>Godot Meetup Tokyo Vol. 7</strong> 발표 (2026.04)</li>
+        <li>Korea Indie Game DevCamp (Smilegate, 2026) 참가</li>
+        <li>원광대 AI Agent 특강 조교 (2026)</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>지원</h3>
+      <ul>
+        <li><strong>DURA Type 1</strong> &mdash; UVA, Prof. Kyusang Lee (Intelligent Sensing Lab)</li>
+        <li>Nexon University Game Jam 2026</li>
+        <li>Gyeonggi Game Academy 15th</li>
+        <li>ICT Internship 2026</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <h2>연구</h2>
+  <p class="section-sub">학부생 공동 연구 프로그램(UGRP), DGIST</p>
+  <div class="research-card">
+    <h3>스탠드얼론 AR을 위한 경량 렌더링 프레임워크</h3>
+    <div class="role">팀 리더 &middot; 2025.03 ~ 현재 &middot; 지도교수: 길현재 교수님</div>
+    <ul>
+      <li>팀을 창설·주도하여 <strong>Meta Quest 3</strong> 기반 스탠드얼론 AR 파이프라인을 설계 (Godot 4 + OpenXR)</li>
+      <li>저비용 렌더링으로 깊이 지각을 개선하는 <strong>단일 패스 GLSL 셰이더 툴킷</strong> 설계</li>
+      <li>4종 최적화: Dynamic K-value SDF 그림자, Fake Contact AO, Shadow Tint Matching, 거리 기반 동적 투명도</li>
+      <li>평가 지표: FPS 안정성, 깊이 인식 정확도, NASA-TLX 인지 부하</li>
+      <li>핵심 논지: <em>"인간 시지각에 기반한 연산으로 하드웨어 연산 한계를 극복할 수 있다"</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- AWARDS TIMELINE -->
+<section id="awards">
+  <h2>수상 및 개발 로그</h2>
+  <p class="section-sub">주요 마일스톤 (최신순)</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2026</div>
+      <div class="tl-title">Godot Meetup Tokyo Vol. 7 <span class="tl-badge badge-green">발표자</span></div>
+      <div class="tl-desc">Godot 게임 개발 주제 일본어 발표 (Tokyo, 2026.04.16)</div>
+    </div>
+    <div class="tl-item award">
+      <div class="tl-year">2025</div>
+      <div class="tl-title">GGG &mdash; Smilegate Beaverlox Online Exhibition <span class="tl-badge badge-gold">선정</span></div>
+      <div class="tl-desc">하이스피드 2D 액션 플랫포머, 스마일게이트 인디 쇼케이스 선정</div>
+    </div>
+    <div class="tl-item award">
+      <div class="tl-year">2025</div>
+      <div class="tl-title">Godot Game Jam (Japan) <span class="tl-badge badge-gold">수상</span></div>
+      <div class="tl-desc">"메세지" 주제 편의점 경영 시뮬레이션</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2025</div>
+      <div class="tl-title">UGRP: AR Rendering Framework <span class="tl-badge badge-green">팀 리더</span></div>
+      <div class="tl-desc">Meta Quest 3 경량 셰이더 툴킷 팀 창설</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2023</div>
+      <div class="tl-title">UCLA Summer Session A6</div>
+      <div class="tl-desc">어학 연수</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2023</div>
+      <div class="tl-title">Godot Club Vodka &mdash; 총무</div>
+      <div class="tl-desc">DGIST 게임 개발 동아리</div>
+    </div>
+    <div class="tl-item award">
+      <div class="tl-year">2022</div>
+      <div class="tl-title">DGIST Game Jam &mdash; "Takina Zero" <span class="tl-badge badge-gold">1위</span></div>
+      <div class="tl-desc">플랫포머 + 리듬 게임 매쉬업, 메인 프로그래머</div>
+    </div>
+    <div class="tl-item award">
+      <div class="tl-year">2022</div>
+      <div class="tl-title">Junction Asia 2022 <span class="tl-badge badge-green">본선 진출</span></div>
+      <div class="tl-desc">국제 해커톤 &mdash; Zep 광고 시스템, 총괄 프로그래머</div>
+    </div>
+    <div class="tl-item award">
+      <div class="tl-year">2020</div>
+      <div class="tl-title">KAIST CanSat Competition <span class="tl-badge badge-gold">은상 (2위)</span></div>
+      <div class="tl-desc">시맨틱 세그멘테이션 기반 안전 착륙 위성 &mdash; 하드웨어 리드, 상금 100만원</div>
+    </div>
+    <div class="tl-item award">
+      <div class="tl-year">2020</div>
+      <div class="tl-title">Gyeonggi Science Fair (Physics) <span class="tl-badge badge-gold">수상</span></div>
+      <div class="tl-desc">드론 레이저 제어 시스템 — Arduino에서 PID·모터 제어 직접 구현</div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+  <h2>Games <span style="color:var(--accent);font-size:1.2rem">(10)</span></h2>
+  <p class="section-sub">게임 개발 프로젝트 — 데드라인 내 출시</p>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/ggg-banner.png" alt="GGG Banner">
+      <div class="proj-header">
+        <h3>GGG (Go Mi Geol Go)</h3>
+        <div class="proj-sub">High-speed 2D action platformer &middot; 2025 &middot; 2-person team</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Unity</span>
+        <span class="tag award">Smilegate Beaverlox Selected</span>
+      </div>
+      <div class="proj-body">소닉 스타일 스피드 플랫포머. 현재 개발 중, Steam 출시 목표. 스마일게이트 비버락스 2025 온라인 전시 선정. 프로그래밍(본인) + 7명 유저 플레이테스트 UX 리서치.</div>
+      <div class="proj-links"><a class="proj-link" href="https://www.youtube.com/watch?v=kkO-Lwz5o1Y" target="_blank">YouTube</a></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img-row"><img src="images/conveni-1.png" alt="Convenience Store Message 1"><img src="images/conveni-2.png" alt="Convenience Store Message 2"></div>
+      <div class="proj-header">
+        <h3>Convenience Store Message</h3>
+        <div class="proj-sub">Convenience store management sim &middot; 2025.01~02 &middot; Solo (+outsourced music/art)</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Godot</span>
+        <span class="tag">Web</span>
+        <span class="tag award">Japan Game Jam Award</span>
+      </div>
+      <div class="proj-body">일본 Godot 게임잼 '메세지' 주제로 제작한 편의점 경영 시뮬레이션. 기획·프로그래밍 1인 개발.</div>
+      <div class="proj-links"><a class="proj-link" href="https://godotplayer.com/games/combininomessage" target="_blank">GodotPlayer</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/takina-zero.png" alt="Takina Zero">
+      <div class="proj-header">
+        <h3>Takina Zero</h3>
+        <div class="proj-sub">Platformer + rhythm game &middot; 2022.09 &middot; Team</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Godot</span>
+        <span class="tag award">DGIST Game Jam 1st</span>
+      </div>
+      <div class="proj-body">DGIST 게임잼 출품작. 플랫포머와 리듬 게임을 결합. 메인 프로그래머. Mad Rat Dead의 게임 디자인을 참고.</div>
+      <div class="proj-links"><a class="proj-link" href="https://ggoljunsa.itch.io/taking-zero" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/harmony-banner.png" alt="Harmony Hood">
+      <div class="proj-header">
+        <h3>Harmony Hood</h3>
+        <div class="proj-sub">Rhythm game &middot; Burning Beaver 2023 &middot; Team (2 prog + 1 art)</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Unity</span>
+        <span class="tag">Clip Studio</span>
+      </div>
+      <div class="proj-body">버닝 비버 2023 / 위라벨 팀의 1박 2일 게임잼 결과물. 뮤즈 대쉬 오마주 리듬 게임. 기획 + 프로그래밍.</div>
+      <div class="proj-links"><a class="proj-link" href="https://github.com/CYAN4S/burningbeaver-2023-wlb" target="_blank">GitHub</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/sagitd-banner.png" alt="Sagi Tower Defense">
+      <div class="proj-header">
+        <h3>Sagi Tower Defense</h3>
+        <div class="proj-sub">Tower defense &middot; Voka 23 Game Jam &middot; 2023.08 &middot; 4-person team</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Godot</span>
+        <span class="tag">Clip Studio</span>
+      </div>
+      <div class="proj-body">속임수 테마 타워 디펜스, Vodka 동아리 게임잼 출품작. 기획 + 프로그래밍.</div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/eralao-banner.png" alt="EraLao">
+      <div class="proj-header">
+        <h3>EraLao</h3>
+        <div class="proj-sub">Web visual novel &middot; 2022.09 &middot; 14-person team</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Node.js</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Monogatari</span>
+      </div>
+      <div class="proj-body">웹 기반 미연시 게임. 프론트엔드, 서버 DB 관리, 업데이트·유지보수. 웹 게임 시장에서 JS 실력이 필수임을 깨달음.</div>
+      <div class="proj-links"><a class="proj-link" href="http://eralao.com/" target="_blank">EraLao.com</a><a class="proj-link" href="https://www.youtube.com/live/6-_AP_BRk5s?feature=share&t=945" target="_blank">YouTube</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/suika-banner.png" alt="LastOrigin Watermelon Game">
+      <div class="proj-header">
+        <h3>LastOrigin Watermelon Game</h3>
+        <div class="proj-sub">Puzzle game &middot; 2023.06 &middot; Solo (+outsourced music, 20 illustrators)</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Godot</span>
+        <span class="tag">Android</span>
+        <span class="tag">Google Play</span>
+      </div>
+      <div class="proj-body">라스트오리진 IP 활용 Daxigua 스타일 퍼즐 팬게임. 코인 기반 스킨 해금 시스템. Google Play 출시.</div>
+      <div class="proj-links"><a class="proj-link" href="https://play.google.com/store/apps/details?id=org.godotengine.waterorigin" target="_blank">Google Play</a><a class="proj-link" href="https://ggoljunsa.itch.io/watermelon-lastorigin" target="_blank">itch.io</a><a class="proj-link" href="https://github.com/ggoljunsa/08_watermelon" target="_blank">GitHub</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/andvari-banner.png" alt="Andvari Runners">
+      <div class="proj-header">
+        <h3>Andvari Runners</h3>
+        <div class="proj-sub">Temple run fan game &middot; 2023.02 &middot; Solo</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Godot</span>
+        <span class="tag">Blender3d</span>
+        <span class="tag">Android</span>
+      </div>
+      <div class="proj-body">블루 아카이브 아트 스타일의 SD 캐릭터 템플런. 3D 모델링, 모션, 프로그래밍 전체 1인 개발.</div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/flappy-banner.png" alt="Flappy Titania">
+      <div class="proj-header">
+        <h3>Flappy Titania</h3>
+        <div class="proj-sub">Flappy Bird fan game &middot; 2023.01 &middot; Solo</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Godot</span>
+        <span class="tag">Android</span>
+      </div>
+      <div class="proj-body">라스트오리진 테마 플래피버드. 캐릭터 모션·애니메이션에 집중. 메쉬 기반 본 리깅 방식을 배움.</div>
+      <div class="proj-links"><a class="proj-link" href="https://ggoljunsa.itch.io/flappy-titania" target="_blank">itch.io</a><a class="proj-link" href="https://youtube.com/shorts/hxy4uof_JcY" target="_blank">YouTube</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/may2048-banner.png" alt="May 2048">
+      <div class="proj-header">
+        <h3>May 2048</h3>
+        <div class="proj-sub">2048 + rhythm &middot; 2021.12~2022.01 &middot; Solo</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Unity</span>
+      </div>
+      <div class="proj-body">2048 퍼즐과 리듬 게임을 결합. 백엔드 서버 통신, 랭킹 시스템까지 전체 개발.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROGRAMMING -->
+<section id="programming">
+  <h2>Programming <span style="color:var(--accent);font-size:1.2rem">(4)</span></h2>
+  <p class="section-sub">하드웨어, 임베디드, 웹, 알고리즘 프로젝트</p>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/cansat-banner.jpg" alt="CanSat">
+      <div class="proj-header">
+        <h3>Semantic Segmentation CanSat</h3>
+        <div class="proj-sub">KAIST CanSat Competition &middot; 2020.04~09 &middot; Hardware Lead</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Arduino</span>
+        <span class="tag">C</span>
+        <span class="tag">Python</span>
+        <span class="tag award">Silver (2nd, 1M KRW)</span>
+      </div>
+      <div class="proj-body">KAIST 캔위성 경연대회 출품. 하방 카메라로 시맨틱 세그멘테이션을 수행하여 지형 분석 후 안전 착륙 지점을 탐색하는 캔 크기 위성. 하드웨어 제작, 3D 모델링, Arduino-Linux 통신 프로토콜 구현.</div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/drone-banner.jpg" alt="Drone">
+      <div class="proj-header">
+        <h3>Laser-Tracking Drone Control</h3>
+        <div class="proj-sub">Gyeonggi Science Fair &middot; 2020.05~08 &middot; 2-person team</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Arduino</span>
+        <span class="tag">C</span>
+        <span class="tag award">Physics Award</span>
+      </div>
+      <div class="proj-body">Arduino에서 비행 컨트롤러 없이 PID 제어, 모터 제어, 레이저 트래킹 시스템을 직접 구현한 드론. 실시간 임베디드 제어 + 센싱 루프.</div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/zep-banner.jpg" alt="Zep Ad System">
+      <div class="proj-header">
+        <h3>Zep Ad System</h3>
+        <div class="proj-sub">Junction Asia 2022 &middot; 2023.08 &middot; Lead Programmer (4-person team)</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Node.js</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Figma</span>
+        <span class="tag">AWS EC2</span>
+        <span class="tag award">Finalist</span>
+      </div>
+      <div class="proj-body">네이버 메타버스 Zep 플랫폼용 광고 시스템. 백엔드(AWS EC2), 프론트엔드(HTML/CSS), 그래픽 디자인(Figma). 메타버스 수익 모델.</div>
+      <div class="proj-links"><a class="proj-link" href="https://github.com/ggoljunsa/exp_04" target="_blank">GitHub</a></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <h3>Toy Projects</h3>
+        <div class="proj-sub">Various &middot; 2022~ &middot; Individual</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">C/C++</span>
+      </div>
+      <div class="proj-body">OpenCV 멀티스레드 게임 자동 플레이, R&E 로봇팔 비전인식 + 물체 자동 이동, 튜링머신 시각화(Processing), 알고리즘 해설 블로그.</div>
+      <div class="proj-links"><a class="proj-link" href="https://www.youtube.com/watch?v=4uN-g8uPoOU" target="_blank">YouTube</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section id="design">
+  <h2>Design <span style="color:var(--accent2);font-size:1.2rem">(13)</span></h2>
+  <p class="section-sub">3D 모델링, UI/UX, 픽셀아트</p>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-img-row"><img src="images/quester-render.png" alt="Quester Render"><img src="images/quester-model.png" alt="Quester Model"><img src="images/quester-model2.png" alt="Quester Model 2"></div>
+      <div class="proj-header">
+        <h3>Quester 3D Modelings</h3>
+        <div class="proj-sub">Intern project &middot; 2022.07~09</div>
+      </div>
+      <div class="proj-meta"><span class="tag">Blender3d</span></div>
+      <div class="proj-body">퀘스터 인턴 활동 중 만든 3D 모델링 포트폴리오. 리얼리스틱 재질과 조명을 활용한 제품·오브젝트 모델.</div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/charmodel-banner.png" alt="Character Modeling">
+      <div class="proj-header">
+        <h3>Character Modeling</h3>
+        <div class="proj-sub">SD 3D character (Blue Archive style) &middot; 2023.02 &middot; Solo</div>
+      </div>
+      <div class="proj-meta"><span class="tag">Blender3d</span></div>
+      <div class="proj-body">블루 아카이브 스타일의 귀여운 SD 캐릭터 3D 모델링. 간단한 모델링도 매우 어렵다는 것을 깨달음.</div>
+      <div class="proj-links"><a class="proj-link" href="https://youtube.com/shorts/U-VNehaeRNM" target="_blank">YouTube</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/uidesign-banner.png" alt="UI Design">
+      <div class="proj-header">
+        <h3>UI/UX Design</h3>
+        <div class="proj-sub">"Design Thinking" coursework &middot; 2023.02~06 &middot; Individual</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">ClipStudio</span>
+        <span class="tag">Figma</span>
+        <span class="tag engine">Godot</span>
+      </div>
+      <div class="proj-body">'디자인 사고' 강의 수강 도중 제작한 다양한 UI/UX 디자인 제출물. 앱 목업, 인포그래픽, 게임 UI 컨셉.</div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/pravaty-banner.png" alt="Pravaty">
+      <div class="proj-header">
+        <h3>Pravaty: Unkind Maid</h3>
+        <div class="proj-sub">Polypixel modeling 3rd &middot; 2024.12~2025.03 &middot; Solo</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Aseprite</span>
+        <span class="tag">Blender3d</span>
+        <span class="tag engine">Godot</span>
+      </div>
+      <div class="proj-body">폴리픽셀 로우폴리 캐릭터 모델링 3차 프로젝트. 픽셀아트 + 3D 하이브리드 스타일.</div>
+      <div class="proj-links"><a class="proj-link" href="https://x.com/ggoljunsa/status/1901933611970084868" target="_blank">X (Twitter)</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/anis-banner.png" alt="Anis">
+      <div class="proj-header">
+        <h3>Anis: Sparkling Summer</h3>
+        <div class="proj-sub">Polypixel video rendering &middot; 2024.09~10 &middot; Solo</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Aseprite</span>
+        <span class="tag">Blender3d</span>
+        <span class="tag engine">Godot</span>
+      </div>
+      <div class="proj-body">폴리픽셀 스타일 영상 렌더링 프로젝트. 픽셀아트 텍스처와 3D 모델링의 결합.</div>
+      <div class="proj-links"><a class="proj-link" href="https://x.com/ggoljunsa/status/1848247918182150448" target="_blank">X (Twitter)</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/noise-banner.gif" alt="Noise chan">
+      <div class="proj-header">
+        <h3>Noise chan (Pizza Tower)</h3>
+        <div class="proj-sub">Polypixel low-poly 2nd &middot; 2024.11~12 &middot; Solo</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Aseprite</span>
+        <span class="tag">Blender3d</span>
+        <span class="tag engine">Godot</span>
+      </div>
+      <div class="proj-body">피자타워 캐릭터 기반 폴리픽셀 로우폴리 모델링 2차.</div>
+      <div class="proj-links"><a class="proj-link" href="https://x.com/ggoljunsa/status/1870054622658023466" target="_blank">X (Twitter)</a></div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/peppina-banner.gif" alt="Peppina Ramen">
+      <div class="proj-header">
+        <h3>Peppina Ramen</h3>
+        <div class="proj-sub">3.5 head-ratio modeling &middot; 2024.10~11 &middot; Solo</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Aseprite</span>
+        <span class="tag">Blender3d</span>
+        <span class="tag">Blockbench</span>
+      </div>
+      <div class="proj-body">폴리픽셀 기법을 활용한 3.5등신 캐릭터 모델링 첫 시도.</div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/polypixel-banner.gif" alt="Polypixel Modeling">
+      <div class="proj-header">
+        <h3>Polypixel Modeling</h3>
+        <div class="proj-sub">Military service project &middot; 2024.05~08</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Blender3d</span>
+        <span class="tag">Blockbench</span>
+      </div>
+      <div class="proj-body">군복무 중 시도한 픽셀아트 + 3D 모델링 하이브리드 기법.</div>
+      <div class="proj-links"><a class="proj-link" href="https://x.com/ggoljunsa/status/1835966552841343459" target="_blank">X (Twitter)</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STARTUP & ACTIVITIES -->
+<section id="startup">
+  <h2>창업·활동</h2>
+  <p class="section-sub">창업, 멘토링, 커뮤니티</p>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <h3>GRAVITY 2026 — "Your Wiki"</h3>
+        <div class="proj-sub">4 Science & Tech University Startup League &middot; 2026</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">11 Ideas Submitted</span>
+      </div>
+      <div class="proj-body">GRAVITY 2026 대회에 '당신의위키'(개인 지식 위키), AI QA 에이전트, AR 교육 SDK, MR 게임 등 총 11개 창업 아이디어 제출.</div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <h3>Indy Next — MANPA Games</h3>
+        <div class="proj-sub">Indie game development program &middot; 2026</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag engine">Unity</span>
+        <span class="tag">GGG</span>
+      </div>
+      <div class="proj-body">팀 MANPA(2인)로 인디넥스트 프로그램 참가. GGG 게임을 오프라인 발표덱으로 프레젠테이션. 코리아 인디게임 데브캠프(스마일게이트) 지원.</div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <h3>Buddy Mentoring Program</h3>
+        <div class="proj-sub">International student mentoring &middot; 2026 Spring</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">Mentoring</span>
+        <span class="tag">International</span>
+      </div>
+      <div class="proj-body">DGIST 버디 프로그램으로 유학생(Ulugbek Usarbaev) 멘토링. 캠퍼스 안내, 언어 교환, 식사, 체육관 방문 등.</div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <h3>GPU Computing (CUDA)</h3>
+        <div class="proj-sub">Coursera Specialization &middot; 2026</div>
+      </div>
+      <div class="proj-meta">
+        <span class="tag">CUDA</span>
+        <span class="tag">Python</span>
+        <span class="tag award">3 Certificates</span>
+      </div>
+      <div class="proj-body">Coursera GPU 컴퓨팅 과정 수료. CUDA 병렬 합병 정렬 및 배치 이미지 처리 구현. 실시간 그래픽스 최적화 역량 강화.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>기술 스택</h2>
+  <p class="section-sub">기술 스택 및 도구</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>프로그래밍 언어</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">GDScript</span>
+        <span class="skill-tag"><strong>GLSL</strong></span>
+        <span class="skill-tag">Java</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>게임 엔진 및 도구</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Godot 4</span>
+        <span class="skill-tag">Unity</span>
+        <span class="skill-tag">Blender</span>
+        <span class="skill-tag">Clip Studio</span>
+        <span class="skill-tag">Figma</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>그래픽스 & XR</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Real-time Rendering</span>
+        <span class="skill-tag">Shader Programming</span>
+        <span class="skill-tag">GPU Optimization</span>
+        <span class="skill-tag">OpenXR</span>
+        <span class="skill-tag">AR/VR (Meta Quest 3)</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>임베디드 및 기타</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Arduino</span>
+        <span class="skill-tag">MCU Firmware</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">AWS EC2</span>
+        <span class="skill-tag">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>연락처</h2>
+  <p style="color:var(--sub);margin-top:.5rem">함께 무언가를 만들어봐요.</p>
+  <div class="contact-links">
+    <a href="mailto:ggoljunsa@gmail.com">ggoljunsa@gmail.com</a>
+    <a href="https://github.com/ggoljunsa" target="_blank">GitHub</a>
+    <a href="https://ggoljunsa.notion.site/main" target="_blank">Notion</a>
+  </div>
+  <p style="color:var(--border);margin-top:3rem;font-size:.8rem">&copy; 2026 Minjun Jang. Claude Code로 제작.</p>
+</section>
+
+</body>
+</html>
